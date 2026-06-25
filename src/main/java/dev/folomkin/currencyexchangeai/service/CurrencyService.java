@@ -6,6 +6,7 @@ import dev.folomkin.currencyexchangeai.domain.entity.CurrencyEntity;
 import dev.folomkin.currencyexchangeai.integreation.Integration;
 import dev.folomkin.currencyexchangeai.repository.CurrencyRepository;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -22,6 +23,8 @@ public class CurrencyService {
     private final CurrencyRepository repository;
 
     private final Integration integration;
+
+
 
     public CurrencyService(
             CurrencyRepository repository,

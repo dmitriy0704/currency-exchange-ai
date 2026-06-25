@@ -20,12 +20,13 @@ public class CurrencyController {
     }
 
 
+    //-> Загрузка списка валюты в БД
     @GetMapping("/get-valutes")
     public List<CurrencyEntity> getCurrencies() {
         return service.saveValute();
     }
 
-
+    //-> Конвертация валюты
     @PostMapping("/convert")
     public BigDecimal convert( @RequestBody Money money) {
         return service.convert(money);
