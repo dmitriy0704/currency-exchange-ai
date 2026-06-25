@@ -1,12 +1,12 @@
 package dev.folomkin.currencyexchangeai.controller;
 
 
+import dev.folomkin.currencyexchangeai.domain.dto.Money;
 import dev.folomkin.currencyexchangeai.domain.entity.CurrencyEntity;
 import dev.folomkin.currencyexchangeai.service.CurrencyService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -23,5 +23,11 @@ public class CurrencyController {
     @GetMapping("/get-valutes")
     public List<CurrencyEntity> getCurrencies() {
         return service.saveValute();
+    }
+
+
+    @PostMapping("/convert")
+    public BigDecimal convert( @RequestBody Money money) {
+        return service.convert(money);
     }
 }
